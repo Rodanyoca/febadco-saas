@@ -25,9 +25,9 @@ function fixture(kind:ActorKind){
 test("six catégories : vrais en-têtes, zéros, affiliation directe et libellés",async()=>{
   for(const kind of Object.keys(actorKinds) as ActorKind[]){
     const f=fixture(kind)
-    f.data[f.config.sheet][0].push("id_ligue");f.data[f.config.sheet][1].push("01")
+    f.data[f.config.sheet][0].push("id_ligue","id_national");f.data[f.config.sheet][1].push("01","NAT-0001")
     const r=await loadActors(kind,f.read)
-    assert.equal(r.actors[0].id,"000001");assert.equal(r.actors[0].bwf,"000012");assert.equal(r.actors[0].affiliation,"2026-01-01")
+    assert.equal(r.actors[0].id,"000001");assert.equal(r.actors[0].nationalId,"NAT-0001");assert.equal(r.actors[0].bwf,"000012");assert.equal(r.actors[0].affiliation,"2026-01-01")
     assert.equal(r.actors[0].sex,"FEMININ");assert.equal(r.actors[0].qualification,f.config.field?"LIBELLE TEST":"")
     assert.equal(r.actors[0].leagueId,"01")
     assert.equal(f.calls.length,4);assert.ok(!JSON.stringify(r).includes("SECRET-NE-PAS-LIRE"))

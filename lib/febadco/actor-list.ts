@@ -11,7 +11,7 @@ export function indexActorList(actors: Actor[]) {
   const choices = { sex: new Set<string>(), status: new Set<string>(), qualification: new Set<string>() }
   const entries = actors.map(actor => {
     for (const field of ["sex", "status", "qualification"] as const) if (actor[field]) choices[field].add(actor[field])
-    return { actor, search: normalized(`${actor.id} ${actor.name} ${actor.bwf}`) }
+    return { actor, search: normalized(`${actor.id} ${actor.name} ${actor.nationalId ?? ""} ${actor.bwf}`) }
   })
   return { entries, choices: { sex: [...choices.sex].sort(compareLabels), status: [...choices.status].sort(compareLabels), qualification: [...choices.qualification].sort(compareLabels) } }
 }

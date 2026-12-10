@@ -10,7 +10,7 @@ export const actorKinds={
   "autres-acteurs":{title:"Autres acteurs",sheet:"AUTRES",id:"id_autre_acteur",field:"id_type_autre_acteur",reference:"TYPES_AUTRES_ACTEURS",referenceId:"id_type_autre_acteur",referenceLabel:"nom_type_autre_acteur",qualificationLabel:"Type"},
 } as const
 export type ActorKind=keyof typeof actorKinds
-export type Actor={id:string;bwf:string;name:string;sex:string;birth:string;nationality:string;affiliation:string;status:string;qualification:string;leagueId?:string;leagueName?:string;leagueShortName?:string;leagueResolved?:boolean}
+export type Actor={id:string;nationalId?:string;bwf:string;name:string;sex:string;birth:string;nationality:string;affiliation:string;status:string;qualification:string;leagueId?:string;leagueName?:string;leagueShortName?:string;leagueResolved?:boolean}
 export type SheetProjection={sheet:string;required:string[];optional:string[]}
 export function planProjection(spec:SheetProjection,header:Matrix){
   const names=(header[0]??[]).map(cell=>String(cell??"").trim())
@@ -54,7 +54,7 @@ export async function loadActors(kind:ActorKind,read:Read){
   const refs:SheetProjection[]=[{sheet:"SEXES",required:["id_sexe","nom_sexe"],optional:[]},{sheet:"STATUTS_ACTEURS",required:["id_statut_acteur","nom_statut_acteur"],optional:[]}]
   if(config.reference)refs.push({sheet:config.reference,required:[config.referenceId,config.referenceLabel],optional:[]})
   const [data,references]=await Promise.all([
-    projected(read,"acteurs",[{sheet:config.sheet,required:[config.id,"nom_complet","statut","date_affiliation"],optional:["id_bwf","id_sexe","date_naissance","nationalite","id_ligue",...(config.field?[config.field]:[])]}]),
+    projected(read,"acteurs",[{sheet:config.sheet,required:[config.id,"nom_complet","statut","date_affiliation"],optional:["id_national","id_bwf","id_sexe","date_naissance","nationalite","id_ligue",...(config.field?[config.field]:[])]}]),
     projected(read,"referentiel",refs),
   ])
   const index=(sheet:string,id:string,label:string)=>new Map((references[sheet]??[]).filter(row=>row[id]).map(row=>[row[id],row[label]]))
@@ -66,7 +66,7 @@ export async function loadActors(kind:ActorKind,read:Read){
     const id=row[config.id]
     if(!id){if(Object.values(row).some(Boolean))anomalies++;continue}
     if(seen.has(id)){anomalies++;continue}seen.add(id)
-    actors.push({id,bwf:row.id_bwf??"",name:row.nom_complet,sex:label(sexes,row.id_sexe??""),birth:row.date_naissance??"",nationality:row.nationalite??"",affiliation:row.date_affiliation,status:label(statuses,row.statut),qualification:config.field?label(qualifications,row[config.field]??""):"",leagueId:row.id_ligue??""})
+    actors.push({id,nationalId:row.id_national??"",bwf:row.id_bwf??"",name:row.nom_complet,sex:label(sexes,row.id_sexe??""),birth:row.date_naissance??"",nationality:row.nationalite??"",affiliation:row.date_affiliation,status:label(statuses,row.statut),qualification:config.field?label(qualifications,row[config.field]??""):"",leagueId:row.id_ligue??""})
   }
   return {actors,anomalies}
 }
