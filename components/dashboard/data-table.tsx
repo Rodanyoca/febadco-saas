@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import {
   Table,
   TableBody,
@@ -95,27 +95,30 @@ export function DataTable<T extends object>({
   }
 
   // Filter and search data
-  const filteredData = data.filter((item) => {
-    // Search filter
-    const searchMatch = Object.values(item as Record<string, unknown>).some((value) =>
-      String(value).toLowerCase().includes(search.toLowerCase())
-    )
-    if (!searchMatch) return false
+  const filteredData = useMemo(() => {
+    const query = search.toLowerCase()
+    const activeFilters = Object.entries(filterValues).filter(([, value]) => value && value !== "all")
+    return data.filter((item) => {
+      // Search filter
+      const searchMatch = Object.values(item as Record<string, unknown>).some((value) =>
+        String(value).toLowerCase().includes(query)
+      )
+      if (!searchMatch) return false
 
-    // Apply filters
-    for (const [key, filterValue] of Object.entries(filterValues)) {
-      if (filterValue && filterValue !== "all") {
+      // Apply filters
+      for (const [key, filterValue] of activeFilters) {
         if (String(getValue(item, key)) !== filterValue) {
           return false
         }
       }
-    }
-    return true
-  })
+      return true
+    })
+  }, [data, search, filterValues])
 
   // Pagination
-  const totalPages = Math.ceil(filteredData.length / pageSize)
-  const startIndex = (currentPage - 1) * pageSize
+  const totalPages = Math.max(1, Math.ceil(filteredData.length / pageSize))
+  const effectivePage = Math.min(currentPage, totalPages)
+  const startIndex = (effectivePage - 1) * pageSize
   const paginatedData = filteredData.slice(startIndex, startIndex + pageSize)
 
   return (
@@ -126,6 +129,7 @@ export function DataTable<T extends object>({
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
+            aria-label={searchPlaceholder}
             placeholder={searchPlaceholder}
             value={search}
             onChange={(e) => {
@@ -145,7 +149,7 @@ export function DataTable<T extends object>({
               setCurrentPage(1)
             }}
           >
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-[180px]" aria-label={filter.label}>
               <SelectValue placeholder={filter.label} />
             </SelectTrigger>
             <SelectContent>
@@ -163,7 +167,7 @@ export function DataTable<T extends object>({
       </div>
 
       {/* Table */}
-      {renderMobileCard ? <div className="grid gap-3 md:hidden">{paginatedData.map((item, index) => <div key={getDataTableRowKey(item, idKey, index)}>{renderMobileCard(item)}</div>)}</div> : null}
+      {renderMobileCard ? <div className="grid gap-3 md:hidden">{paginatedData.map((item, index) => <div key={getDataTableRowKey(item, idKey, index)}>{renderMobileCard(item)}</div>)}{!paginatedData.length && <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">Aucune donnée trouvée</p>}</div> : null}
       <div className={cn("overflow-hidden rounded-xl border border-border/80 bg-card/90 shadow-[0_12px_30px_rgba(1,10,20,0.12)]", renderMobileCard && "hidden md:block")}>
         <Table className={tableClassName}>
           <TableHeader>
@@ -221,7 +225,7 @@ export function DataTable<T extends object>({
       </div>
 
       {/* Pagination */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <span>Afficher</span>
           <Select
@@ -231,7 +235,7 @@ export function DataTable<T extends object>({
               setCurrentPage(1)
             }}
           >
-            <SelectTrigger className="w-[70px]">
+            <SelectTrigger className="w-[70px]" aria-label="Nombre d’éléments affichés">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -250,19 +254,21 @@ export function DataTable<T extends object>({
           <Button
             variant="outline"
             size="sm"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(Math.max(1, effectivePage - 1))}
+            disabled={effectivePage === 1}
+            aria-label="Page précédente"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
           <span className="text-sm text-muted-foreground">
-            Page {currentPage} sur {totalPages || 1}
+            Page {effectivePage} sur {totalPages}
           </span>
           <Button
             variant="outline"
             size="sm"
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages || totalPages === 0}
+            onClick={() => setCurrentPage(Math.min(totalPages, effectivePage + 1))}
+            disabled={effectivePage === totalPages}
+            aria-label="Page suivante"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>

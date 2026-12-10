@@ -1,0 +1,35 @@
+{
+  "label": "before",
+  "synthetic": true,
+  "rows": 20000,
+  "queries": 40,
+  "samples": [
+    {
+      "cpuMs": 1281,
+      "elapsedMs": 1295.0778,
+      "count": 225164
+    },
+    {
+      "cpuMs": 1938,
+      "elapsedMs": 2007.3195,
+      "count": 225164
+    },
+    {
+      "cpuMs": 6657,
+      "elapsedMs": 6813.4265,
+      "count": 225164
+    },
+    {
+      "cpuMs": 6593,
+      "elapsedMs": 6667.3218,
+      "count": 225164
+    },
+    {
+      "cpuMs": 6594,
+      "elapsedMs": 6723.199600000004,
+      "count": 225164
+    }
+  ],
+  "medianCpuMs": 6593,
+  "limitations": "Pure list filtering workload, not total application CPU; initialization excluded from hot-query samples. No Google calls or personal data."
+}

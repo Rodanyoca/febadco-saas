@@ -1,0 +1,75 @@
+{
+  "synthetic": false,
+  "networkCalls": 0,
+  "coldIsolatedProcesses": true,
+  "pairs": 3,
+  "samples": {
+    "root": [
+      {
+        "cpuMs": 3047,
+        "elapsedMs": 10423.4647,
+        "rssBytes": 152559616,
+        "heapBytes": 73695400,
+        "modules": 1077,
+        "contract": true
+      },
+      {
+        "cpuMs": 1453,
+        "elapsedMs": 1764.0116,
+        "rssBytes": 153227264,
+        "heapBytes": 78389832,
+        "modules": 1077,
+        "contract": true
+      },
+      {
+        "cpuMs": 1141,
+        "elapsedMs": 1723.1061,
+        "rssBytes": 153096192,
+        "heapBytes": 78266816,
+        "modules": 1077,
+        "contract": true
+      }
+    ],
+    "drive": [
+      {
+        "cpuMs": 94,
+        "elapsedMs": 190.7621,
+        "rssBytes": 54992896,
+        "heapBytes": 9528384,
+        "modules": 132,
+        "contract": true
+      },
+      {
+        "cpuMs": 109,
+        "elapsedMs": 149.5343,
+        "rssBytes": 55062528,
+        "heapBytes": 9637368,
+        "modules": 132,
+        "contract": true
+      },
+      {
+        "cpuMs": 234,
+        "elapsedMs": 330.9357,
+        "rssBytes": 54878208,
+        "heapBytes": 9626632,
+        "modules": 132,
+        "contract": true
+      }
+    ]
+  },
+  "medians": {
+    "root": {
+      "cpuMs": 1453,
+      "rssBytes": 153096192,
+      "heapBytes": 78266816,
+      "modules": 1077
+    },
+    "drive": {
+      "cpuMs": 109,
+      "rssBytes": 54992896,
+      "heapBytes": 9626632,
+      "modules": 132
+    }
+  },
+  "scope": "Actual installed Google package, cold process imports and Drive v3 constructor only. No credentials, API calls or mutations. Does not measure total app CPU or TypeScript/build."
+}

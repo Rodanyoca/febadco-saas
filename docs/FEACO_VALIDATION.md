@@ -1,5 +1,7 @@
 # Validation FEACO — 2026-10-02
 
+> Historique du portage. Pour le lot territorial FEBADCO du 8 décembre 2026, voir [FEBADCO_TERRITOIRE.md](FEBADCO_TERRITOIRE.md). Les anciennes validations de démonstration ne certifient pas ce raccordement.
+
 ## Identité FEBADCO — 2026-11-05
 
 L'appellation affichée est désormais FEBADCO. Le logo fourni dans `public/Image 1.png` est utilisé dans les métadonnées du navigateur, le bandeau supérieur et la navigation latérale. Titre : « Système de gestion de la FEBADCO ». Les anciens noms de fichiers documentaires et les clés internes locales restent conservés ; les règles sportives ne sont pas adaptées dans ce lot.

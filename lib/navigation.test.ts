@@ -11,9 +11,9 @@ test("le premier rendu de navigation est stable entre serveur et client", () => 
   assert.equal(hydrationSafePathname("/licences/entourage", true), "/licences/entourage")
 })
 
-test("chaque page de navigation est rendue comme un lien stable", () => {
+test("chaque entrée disponible a un lien, les sections en préparation peuvent ne pas avoir de route", () => {
   const leaves = dashboardNavigation.flatMap((item) => item.children ?? [item])
-  assert.ok(leaves.every((item) => Boolean(item.href)))
+  assert.ok(leaves.every((item) => item.comingSoon || Boolean(item.href)))
 })
 
 test("Activités et Documents appartiennent à la section Administration", () => {
@@ -22,10 +22,10 @@ test("Activités et Documents appartiennent à la section Administration", () =>
   assert.equal(administration?.icon, undefined)
 })
 
-test("le profil simplifié ne propose que les quatre blocs autorisés", () => {
-  assert.deepEqual(dashboardNavigation.map(item => item.name), ["Tableau de bord", "Acteurs", "Compétitions", "Administration"])
+test("le profil badminton inclut le territoire sans licence saisonnière ni transfert", () => {
+  assert.deepEqual(dashboardNavigation.map(item => item.name), ["Tableau de bord", "Structure territoriale", "Acteurs", "Compétitions", "Administration", "Site web"])
   const leaves = dashboardNavigation.flatMap(item => item.children ?? [item])
-  assert.deepEqual(leaves.map(item => item.href), ["/", "/athletes", "/coachs", "/arbitres", "/medecins", "/officiels", "/autres-acteurs", "/competitions", "/activites", "/documents"])
+  assert.deepEqual(leaves.map(item => item.href), ["/", "/ligues", "/ententes", "/clubs", "/athletes", "/coachs", "/arbitres", "/medecins", "/officiels", "/autres-acteurs", "/competitions", "/activites", "/documents", undefined])
 })
 
 test("une entrée non exacte reste active sur ses vues détaillées", () => {

@@ -1,14 +1,11 @@
 # FEBADCO — Système de gestion
 
-Profil badminton simplifié : Acteurs, Compétitions, Activités et Documents. Voir le [cahier des charges et les tâches](docs/FEBADCO_IMPLEMENTATION.md), la [configuration du lot 1](docs/FEBADCO_CONFIGURATION.md) et les [schémas inspectés](docs/FEBADCO_SCHEMAS.md). Les documents FEACO ci-dessous sont historiques ; leurs règles athlétisme, territoire et licences saisonnières ne s'appliquent plus au profil demandé. Les anciennes pages restent en démonstration explicite, sans connexion réelle. Le nouveau contrôle de connexion est indépendant et attend la saisie manuelle des variables.
+Le profil badminton comprend désormais la structure territoriale Ligue → Entente → Club. Voir le [raccordement territorial et sa validation](docs/FEBADCO_TERRITOIRE.md), la [configuration](docs/FEBADCO_CONFIGURATION.md), les [schémas](docs/FEBADCO_SCHEMAS.md) et le [raccordement Acteurs](docs/FEBADCO_ACTEURS.md).
 
-Base locale créée depuis les interfaces réelles et l’état local courant de FEVOCO. Dépôt indépendant, aucun remote, secret ou service de production repris.
+Les six listes Acteurs et le tableau de bord disposent de lecteurs FEBADCO. Les trois pages territoriales utilisent un lecteur dédié, sans acteurs ni autres blocs ; leur connexion locale attend FEBADCO_STRUCTURE_TERRITORIALE_SPREADSHEET_ID. Aucune démonstration ne remplace une panne Google.
 
-```powershell
-npm ci
-npm run dev
-```
+Les écritures restent verrouillées. Les formulaires territoriaux sont consultables dans des panneaux latéraux en lecture seule ; aucune création, modification ou suppression n'est annoncée comme persistée. Aucun modèle d'authentification utilisateur n'est ajouté par cette copie.
 
-Ouvrir http://localhost:3006. Aucun compte nécessaire; cette duplication n’ajoute pas d’authentification. Les fiches sont fictives. Les formulaires et annulations sont explorables; sauvegardes, suppressions et uploads explicitement refusés sans succès simulé.
+Pour configurer, saisir soi-même les valeurs nécessaires dans .env.local à partir des noms et commentaires de .env.example. Le compte de service doit pouvoir lire les seuls classeurs FEBADCO concernés. Ne pas copier de configuration FEVOCO.
 
-Voir [matrice](docs/FEACO_INTERFACE_MATRIX.md), [écarts](docs/FEACO_BUSINESS_GAPS.md), [suivi](docs/FEACO_STATUS.md), [validation](docs/FEACO_VALIDATION.md). Logo circulaire neutre. Référentiels et connexions FEACO restent à fournir. Aucun push, merge ni déploiement.
+Démarrage local : npm run dev (port 3006). Les commandes de validation figurent dans package.json. Les documents FEACO_* décrivent un ancien portage et ne sont plus les règles métier courantes. Les licences restent gratuites, permanentes et sans renouvellement saisonnier ; aucun transfert ni équipe de club n'est ajouté avec le territoire.

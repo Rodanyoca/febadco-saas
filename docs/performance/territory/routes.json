@@ -1,0 +1,116 @@
+[
+  {
+    "path": "/ligues",
+    "status": 200,
+    "unavailable": true,
+    "comingSoon": false
+  },
+  {
+    "path": "/ligues/TEST-ABSENT",
+    "status": 200,
+    "unavailable": true,
+    "comingSoon": false
+  },
+  {
+    "path": "/api/ligues",
+    "method": "GET",
+    "status": 503
+  },
+  {
+    "path": "/api/ligues/TEST-ABSENT",
+    "method": "GET",
+    "status": 503
+  },
+  {
+    "path": "/api/ligues",
+    "method": "POST",
+    "status": 409
+  },
+  {
+    "path": "/api/ligues/TEST-ABSENT",
+    "method": "PATCH",
+    "status": 409
+  },
+  {
+    "path": "/ententes",
+    "status": 200,
+    "unavailable": false,
+    "comingSoon": true
+  },
+  {
+    "path": "/ententes/TEST-ABSENT",
+    "status": 200,
+    "unavailable": false,
+    "comingSoon": true
+  },
+  {
+    "path": "/api/ententes",
+    "method": "GET",
+    "status": 503
+  },
+  {
+    "path": "/api/ententes/TEST-ABSENT",
+    "method": "GET",
+    "status": 503
+  },
+  {
+    "path": "/api/ententes",
+    "method": "POST",
+    "status": 409
+  },
+  {
+    "path": "/api/ententes/TEST-ABSENT",
+    "method": "PATCH",
+    "status": 409
+  },
+  {
+    "path": "/clubs",
+    "status": 200,
+    "unavailable": false,
+    "comingSoon": true
+  },
+  {
+    "path": "/clubs/TEST-ABSENT",
+    "status": 200,
+    "unavailable": false,
+    "comingSoon": true
+  },
+  {
+    "path": "/api/clubs",
+    "method": "GET",
+    "status": 503
+  },
+  {
+    "path": "/api/clubs/TEST-ABSENT",
+    "method": "GET",
+    "status": 503
+  },
+  {
+    "path": "/api/clubs",
+    "method": "POST",
+    "status": 409
+  },
+  {
+    "path": "/api/clubs/TEST-ABSENT",
+    "method": "PATCH",
+    "status": 409
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "navigation": true,
+    "unavailable": true,
+    "errors": 0
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "navigation": true,
+    "unavailable": true,
+    "errors": 0
+  }
+]

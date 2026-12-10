@@ -40,3 +40,11 @@ test("configuration absente : quatre blocs indisponibles, aucune donnée fictive
   const rows=await loadDashboard(async()=>{throw new Error("MISSING_CONFIG")})
   assert.ok(rows.every(r=>r.error&&r.rows.length===0))
 })
+
+test("blocs autorisés uniquement : aucune lecture d'un bloc exclu",async()=>{
+  const m=mockRead(),rows=await loadDashboard(m.read,["acteurs"])
+  assert.deepEqual(rows.map(row=>row.block),["acteurs"])
+  assert.equal(m.calls.length,2)
+  assert.deepEqual(await loadDashboard(m.read,[]),[])
+  assert.equal(m.calls.length,2)
+})

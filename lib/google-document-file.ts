@@ -1,6 +1,6 @@
 import "server-only"
 import { Readable } from "node:stream"
-import { google } from "googleapis"
+import { drive as createDrive, auth as googleAuth } from "googleapis/build/src/apis/drive/index.js"
 import { env } from "@/lib/env"
 
 export const DOCUMENT_MAX_SIZE_BYTES = 25 * 1024 * 1024
@@ -10,9 +10,9 @@ const required = (name: string, value: string | undefined) => { const clean = (v
 function driveClient() {
   if (!env.googleSheets.clientEmail) throw new Error("Service de fichiers non connecté dans la démonstration FEBADCO.")
 
-  const auth = new google.auth.OAuth2(required("GOOGLE_CLIENT_ID", process.env.GOOGLE_CLIENT_ID), required("GOOGLE_CLIENT_SECRET", process.env.GOOGLE_CLIENT_SECRET))
+  const auth = new googleAuth.OAuth2(required("GOOGLE_CLIENT_ID", process.env.GOOGLE_CLIENT_ID), required("GOOGLE_CLIENT_SECRET", process.env.GOOGLE_CLIENT_SECRET))
   auth.setCredentials({ refresh_token: required("GOOGLE_REFRESH_TOKEN", process.env.GOOGLE_REFRESH_TOKEN) })
-  return google.drive({ version: "v3", auth })
+  return createDrive({ version: "v3", auth })
 }
 
 export function validateDocumentFile(file: File) {

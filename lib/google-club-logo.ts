@@ -1,7 +1,7 @@
 import "server-only"
 
 import { Readable } from "node:stream"
-import { google } from "googleapis"
+import { drive as createDrive, auth as googleAuth } from "googleapis/build/src/apis/drive/index.js"
 import { env } from "@/lib/env"
 
 const MAX_LOGO_SIZE = 5 * 1024 * 1024
@@ -19,11 +19,11 @@ export async function uploadClubLogo(clubId: string, file: File) {
   if (!file.size) throw new Error("Le fichier image est vide.")
   if (file.size > MAX_LOGO_SIZE) throw new Error("Le logo ne peut pas dépasser 5 Mo.")
   if (!env.googleSheets.clubLogosDriveFolderId) throw new Error("Uploads FEBADCO non connectés.")
-  const auth = new google.auth.OAuth2(requiredEnv("GOOGLE_CLIENT_ID"), requiredEnv("GOOGLE_CLIENT_SECRET"))
+  const auth = new googleAuth.OAuth2(requiredEnv("GOOGLE_CLIENT_ID"), requiredEnv("GOOGLE_CLIENT_SECRET"))
   auth.setCredentials({ refresh_token: requiredEnv("GOOGLE_REFRESH_TOKEN") })
   const folderId = env.googleSheets.clubLogosDriveFolderId
   if (!folderId) throw new Error("Configuration Google incomplète : GOOGLE_DRIVE_CLUB_LOGOS_FOLDER_ID est obligatoire.")
-  const drive = google.drive({ version: "v3", auth })
+  const drive = createDrive({ version: "v3", auth })
   const result = await drive.files.create({
     supportsAllDrives: true,
     requestBody: { name: `${clubId}.${extension}`, parents: [folderId], appProperties: { entityType: "club", entityId: clubId, mediaType: "logo" } },

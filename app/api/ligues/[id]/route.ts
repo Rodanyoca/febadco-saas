@@ -1,22 +1,12 @@
-import { revalidatePath } from "next/cache"
-import { NextResponse } from "next/server"
-import { isTerritorialGoogleSheetsConfigured } from "@/lib/env"
-import { updateLigue } from "@/lib/territorial-mutations"
-
+import { requireBlock } from "@/lib/febadco/auth/server"
+import { authError } from "@/lib/febadco/auth/http"
+import { readTerritorialSheets } from "@/lib/febadco/sheets-server"
+import { territoryResponse, rejectTerritoryWrite } from "@/lib/febadco/territory-http"
 export const runtime = "nodejs"
-
-export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
-  if (!isTerritorialGoogleSheetsConfigured()) {
-    return NextResponse.json({ message: "Le classeur territorial n’est pas configuré." }, { status: 503 })
-  }
-  try {
-    const { id } = await context.params
-    const ligue = await updateLigue(decodeURIComponent(id), await request.json())
-    revalidatePath("/ligues")
-    revalidatePath("/")
-    return NextResponse.json({ message: "Ligue modifiée avec succès.", ligue })
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Modification impossible."
-    return NextResponse.json({ message }, { status: 400 })
-  }
+export const dynamic = "force-dynamic"
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  try { await requireBlock("AUT-SPT") } catch(error) { return authError(error) }
+  const { id } = await params
+  return territoryResponse("ligues", readTerritorialSheets, id)
 }
+export function PATCH() { return rejectTerritoryWrite() }

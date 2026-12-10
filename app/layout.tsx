@@ -3,6 +3,12 @@ import localFont from 'next/font/local'
 
 import './globals.css'
 import { Toaster } from "@/components/ui/sonner"
+import { cookies, headers } from "next/headers"
+import { guardPage, SESSION_COOKIE } from "@/lib/febadco/auth/server"
+import { authConfiguration } from "@/lib/febadco/auth/config"
+import { publicUser } from "@/lib/febadco/auth/authorization"
+import { NAVIGATION_COOKIE, readNavigationSnapshot } from "@/lib/febadco/navigation-snapshot"
+import { SessionProvider } from "@/components/auth/session-context"
 
 const geist = localFont({
   src: './fonts/geist-latin.woff2',
@@ -29,15 +35,29 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const path = (await headers()).get("x-febadco-path") || "/"
+  const principal = ["/login", "/confidentialite", "/conditions-utilisation", "/service-indisponible"].includes(path) ? null : await guardPage(path)
+  let needsNavigationCookie = false
+  if (principal) {
+    try {
+      const jar = await cookies()
+      const sessionToken = jar.get(SESSION_COOKIE)?.value
+      const navCookie = jar.get(NAVIGATION_COOKIE)?.value
+      const { secret } = authConfiguration()
+      needsNavigationCookie = !readNavigationSnapshot({ value: navCookie, sessionToken, secret })
+    } catch {
+      needsNavigationCookie = false
+    }
+  }
   return (
     <html lang="fr">
       <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
-        {children}
+        <SessionProvider user={principal ? publicUser(principal) : null} needsNavigationCookie={needsNavigationCookie}>{children}</SessionProvider>
         <Toaster />
         
       </body>

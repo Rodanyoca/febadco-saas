@@ -49,8 +49,8 @@ export function summarize(source:Source,columns:Record<string,Matrix>) {
 }
 export type DashboardSummary = ReturnType<typeof summarize>
 export type DashboardResult = {block:DashboardBlock;rows:DashboardSummary[];error:boolean}
-export async function loadDashboard(read:(block:DashboardBlock,ranges:string[])=>Promise<Record<string,Matrix>>) {
-  return Promise.all(dashboardBlocks.map(async (block):Promise<DashboardResult>=>{
+export async function loadDashboard(read:(block:DashboardBlock,ranges:string[])=>Promise<Record<string,Matrix>>, allowed:readonly DashboardBlock[]=dashboardBlocks) {
+  return Promise.all(allowed.map(async (block):Promise<DashboardResult>=>{
     const sources=dashboardSources[block]
     try{
       const headers=await read(block,sources.map(source=>`'${source.sheet}'!1:1`))

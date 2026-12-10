@@ -1,0 +1,36 @@
+[
+  {
+    "width": 1440,
+    "editable": true,
+    "noRequestOnOpen": true,
+    "fieldsPersistedAndReloaded": true,
+    "stableId": true,
+    "noPrivateFieldRead": true,
+    "doubleSubmitPrevented": true,
+    "compactDate": true,
+    "conflictPreservesInput": true,
+    "failedPersistenceNotSuccessful": true,
+    "cancelAndEscape": true,
+    "focusRestored": true,
+    "writePermissionRequired": true,
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "width": 390,
+    "editable": true,
+    "noRequestOnOpen": true,
+    "fieldsPersistedAndReloaded": true,
+    "stableId": true,
+    "noPrivateFieldRead": true,
+    "doubleSubmitPrevented": true,
+    "compactDate": true,
+    "conflictPreservesInput": true,
+    "failedPersistenceNotSuccessful": true,
+    "cancelAndEscape": true,
+    "focusRestored": true,
+    "writePermissionRequired": true,
+    "overflow": false,
+    "errors": 0
+  }
+]

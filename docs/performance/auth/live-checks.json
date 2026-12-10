@@ -1,0 +1,17 @@
+{
+  "realServer": true,
+  "anonymousRedirect": true,
+  "anonymousApi401": true,
+  "crossOrigin403": true,
+  "realLoginPersisted": true,
+  "temporaryActivationRequired": true,
+  "protectedData403BeforeActivation": true,
+  "httpOnlyCookie": true,
+  "sameSiteLax": true,
+  "publicSessionWithoutSecrets": true,
+  "logout": true,
+  "tamperedSession401": true,
+  "mobileOverflow": false,
+  "realPasswordChanged": false,
+  "errors": []
+}

@@ -21,7 +21,7 @@ export function PageLoading({ title, subtitle }: PageLoadingProps) {
             className="mr-2 inline size-4 animate-spin motion-reduce:animate-none"
             aria-hidden="true"
           />
-          Chargementâ€¦
+          Chargement...
         </p>
       </main>
     </DashboardLayout>

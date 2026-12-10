@@ -1,0 +1,102 @@
+{
+  "label": "after",
+  "synthetic": true,
+  "rows": 2000,
+  "samples": [
+    {
+      "cpuMs": 62,
+      "mappingCpuMs": 46,
+      "elapsedMs": 36.71769999999992,
+      "batches": 6,
+      "cells": 26093,
+      "duplicateRanges": 0,
+      "serializedBytes": 1041681
+    },
+    {
+      "cpuMs": 31,
+      "mappingCpuMs": 16,
+      "elapsedMs": 29.27959999999996,
+      "batches": 6,
+      "cells": 26093,
+      "duplicateRanges": 0,
+      "serializedBytes": 1041681
+    },
+    {
+      "cpuMs": 32,
+      "mappingCpuMs": 16,
+      "elapsedMs": 33.44699999999989,
+      "batches": 6,
+      "cells": 26093,
+      "duplicateRanges": 0,
+      "serializedBytes": 1041681
+    },
+    {
+      "cpuMs": 62,
+      "mappingCpuMs": 47,
+      "elapsedMs": 58.24890000000005,
+      "batches": 6,
+      "cells": 26093,
+      "duplicateRanges": 0,
+      "serializedBytes": 1041681
+    },
+    {
+      "cpuMs": 47,
+      "mappingCpuMs": 31,
+      "elapsedMs": 26.20589999999993,
+      "batches": 6,
+      "cells": 26093,
+      "duplicateRanges": 0,
+      "serializedBytes": 1041681
+    }
+  ],
+  "legacySamples": [
+    {
+      "cpuMs": 79,
+      "mappingCpuMs": 32,
+      "elapsedMs": 84.1785000000001,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    },
+    {
+      "cpuMs": 126,
+      "mappingCpuMs": 16,
+      "elapsedMs": 78.44639999999993,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    },
+    {
+      "cpuMs": 125,
+      "mappingCpuMs": 78,
+      "elapsedMs": 82.60440000000006,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    },
+    {
+      "cpuMs": 94,
+      "mappingCpuMs": 16,
+      "elapsedMs": 94.63120000000004,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    },
+    {
+      "cpuMs": 171,
+      "mappingCpuMs": 78,
+      "elapsedMs": 91.21850000000018,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    }
+  ],
+  "medianCpuMs": 47,
+  "legacyMedianCpuMs": 125,
+  "scope": "Alternating pairs, same process: page athletes editable, source projection, mapping, revisions, JSON encode/decode. JSON size is a proxy, not measured RSC traffic. No Google or auth; not total machine CPU."
+}

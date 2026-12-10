@@ -1,0 +1,22 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "sessionNav": true,
+    "anonymousFallbackHomeOnly": true,
+    "retryCallback": true,
+    "apiCalls": 0,
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "sessionNav": true,
+    "anonymousFallbackHomeOnly": true,
+    "retryCallback": true,
+    "apiCalls": 0,
+    "overflow": false,
+    "errors": 0
+  }
+]

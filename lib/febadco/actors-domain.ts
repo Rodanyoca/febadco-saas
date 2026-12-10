@@ -10,7 +10,7 @@ export const actorKinds={
   "autres-acteurs":{title:"Autres acteurs",sheet:"AUTRES",id:"id_autre_acteur",field:"id_type_autre_acteur",reference:"TYPES_AUTRES_ACTEURS",referenceId:"id_type_autre_acteur",referenceLabel:"nom_type_autre_acteur",qualificationLabel:"Type"},
 } as const
 export type ActorKind=keyof typeof actorKinds
-export type Actor={id:string;bwf:string;name:string;sex:string;birth:string;nationality:string;affiliation:string;status:string;qualification:string}
+export type Actor={id:string;bwf:string;name:string;sex:string;birth:string;nationality:string;affiliation:string;status:string;qualification:string;leagueId?:string;leagueName?:string;leagueShortName?:string;leagueResolved?:boolean}
 export type SheetProjection={sheet:string;required:string[];optional:string[]}
 export function planProjection(spec:SheetProjection,header:Matrix){
   const names=(header[0]??[]).map(cell=>String(cell??"").trim())
@@ -54,7 +54,7 @@ export async function loadActors(kind:ActorKind,read:Read){
   const refs:SheetProjection[]=[{sheet:"SEXES",required:["id_sexe","nom_sexe"],optional:[]},{sheet:"STATUTS_ACTEURS",required:["id_statut_acteur","nom_statut_acteur"],optional:[]}]
   if(config.reference)refs.push({sheet:config.reference,required:[config.referenceId,config.referenceLabel],optional:[]})
   const [data,references]=await Promise.all([
-    projected(read,"acteurs",[{sheet:config.sheet,required:[config.id,"nom_complet","statut","date_affiliation"],optional:["id_bwf","id_sexe","date_naissance","nationalite",...(config.field?[config.field]:[])]}]),
+    projected(read,"acteurs",[{sheet:config.sheet,required:[config.id,"nom_complet","statut","date_affiliation"],optional:["id_bwf","id_sexe","date_naissance","nationalite","id_ligue",...(config.field?[config.field]:[])]}]),
     projected(read,"referentiel",refs),
   ])
   const index=(sheet:string,id:string,label:string)=>new Map((references[sheet]??[]).filter(row=>row[id]).map(row=>[row[id],row[label]]))
@@ -66,7 +66,35 @@ export async function loadActors(kind:ActorKind,read:Read){
     const id=row[config.id]
     if(!id){if(Object.values(row).some(Boolean))anomalies++;continue}
     if(seen.has(id)){anomalies++;continue}seen.add(id)
-    actors.push({id,bwf:row.id_bwf??"",name:row.nom_complet,sex:label(sexes,row.id_sexe??""),birth:row.date_naissance??"",nationality:row.nationalite??"",affiliation:row.date_affiliation,status:label(statuses,row.statut),qualification:config.field?label(qualifications,row[config.field]??""):""})
+    actors.push({id,bwf:row.id_bwf??"",name:row.nom_complet,sex:label(sexes,row.id_sexe??""),birth:row.date_naissance??"",nationality:row.nationalite??"",affiliation:row.date_affiliation,status:label(statuses,row.statut),qualification:config.field?label(qualifications,row[config.field]??""):"",leagueId:row.id_ligue??""})
   }
   return {actors,anomalies}
+}
+
+export async function resolveActorLeagues(actors:Actor[],read:(ranges:string[])=>Promise<Record<string,Matrix>>):Promise<Actor[]>{
+  const absent=(actor:Actor)=>({...actor,leagueName:"Non renseignée",leagueShortName:"",leagueResolved:false})
+  if(!actors.some(actor=>actor.leagueId))return actors.map(absent)
+  try{
+    const header="'LIGUES'!1:1",headers=await read([header])
+    const plan=planProjection({sheet:"LIGUES",required:["id_ligue","nom_ligue"],optional:["pseudo_ligue"]},headers[header]??[])
+    const values=await read(plan.map(field=>field.range))
+    if(plan.some(field=>!values[field.range]))throw new Error("SOURCE_INCOMPLETE")
+    const ids=values[plan.find(field=>field.field==="id_ligue")!.range]
+    const names=values[plan.find(field=>field.field==="nom_ligue")!.range]
+    const pseudoField=plan.find(field=>field.field==="pseudo_ligue")
+    const pseudos=pseudoField?values[pseudoField.range]:[]
+    const shortNames=new Map<string,string>()
+    const index=new Map<string,string[]>();for(let i=0;i<ids.length;i++){
+      const id=String(ids[i]?.[0]??"").trim()
+      if(id)shortNames.set(id,String(pseudos[i]?.[0]??"").trim())
+      if(id)index.set(id,[...(index.get(id)??[]),String(names[i]?.[0]??"").trim()])
+    }
+    return actors.map(actor=>{
+      if(!actor.leagueId)return absent(actor)
+      const matches=index.get(actor.leagueId)??[],resolved=matches.length===1&&!!matches[0]
+      return {...actor,leagueShortName:resolved?shortNames.get(actor.leagueId)||"":"",leagueName:resolved?matches[0]:`Ligue introuvable ou ambiguë (${actor.leagueId})`,leagueResolved:resolved}
+    })
+  }catch{
+    return actors.map(actor=>actor.leagueId?{...actor,leagueShortName:"",leagueName:`Lecture de la ligue indisponible (${actor.leagueId})`,leagueResolved:false}:absent(actor))
+  }
 }

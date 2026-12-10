@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/",
+    "width": 1440,
+    "menuStatuses": true
+  },
+  {
+    "path": "/ententes",
+    "width": 1440,
+    "menuStatuses": true
+  },
+  {
+    "path": "/clubs",
+    "width": 1440,
+    "menuStatuses": true
+  },
+  {
+    "path": "/clubs/TEST-ABSENT",
+    "width": 1440,
+    "menuStatuses": true
+  },
+  {
+    "path": "/",
+    "width": 390,
+    "menuStatuses": true
+  },
+  {
+    "path": "/ententes",
+    "width": 390,
+    "menuStatuses": true
+  },
+  {
+    "path": "/clubs",
+    "width": 390,
+    "menuStatuses": true
+  },
+  {
+    "path": "/clubs/TEST-ABSENT",
+    "width": 390,
+    "menuStatuses": true
+  }
+]

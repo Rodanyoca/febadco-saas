@@ -1,0 +1,67 @@
+{
+  "label": "after",
+  "synthetic": true,
+  "rows": 20000,
+  "queries": 40,
+  "preparation": {
+    "cpuMs": 47,
+    "elapsedMs": 57.570499999999996
+  },
+  "samples": [
+    {
+      "cpuMs": 16,
+      "elapsedMs": 21.09219999999982,
+      "count": 225164
+    },
+    {
+      "cpuMs": 16,
+      "elapsedMs": 20.467300000000023,
+      "count": 225164
+    },
+    {
+      "cpuMs": 16,
+      "elapsedMs": 21.79860000000008,
+      "count": 225164
+    },
+    {
+      "cpuMs": 31,
+      "elapsedMs": 20.21100000000024,
+      "count": 225164
+    },
+    {
+      "cpuMs": 15,
+      "elapsedMs": 21.932999999999993,
+      "count": 225164
+    }
+  ],
+  "legacySamples": [
+    {
+      "cpuMs": 1187,
+      "elapsedMs": 1205.844,
+      "count": 225164
+    },
+    {
+      "cpuMs": 1156,
+      "elapsedMs": 1183.6311000000003,
+      "count": 225164
+    },
+    {
+      "cpuMs": 1171,
+      "elapsedMs": 1168.4847,
+      "count": 225164
+    },
+    {
+      "cpuMs": 1141,
+      "elapsedMs": 1184.7218999999996,
+      "count": 225164
+    },
+    {
+      "cpuMs": 1188,
+      "elapsedMs": 1189.1969,
+      "count": 225164
+    }
+  ],
+  "medianCpuMs": 16,
+  "legacyMedianCpuMs": 1171,
+  "limitations": "Pure list filtering workload, not total application CPU; initialization measured separately. Alternating legacy/optimized pairs in after mode. No Google calls or personal data."
+}

@@ -2,7 +2,7 @@ import { env } from "@/lib/env"
 import "server-only"
 
 import { Readable } from "node:stream"
-import { google } from "googleapis"
+import { drive as createDrive, auth as googleAuth } from "googleapis/build/src/apis/drive/index.js"
 
 export const AVATAR_ENTITY_TYPES = ["athlete", "coach", "arbitre", "medecin", "officiel"] as const
 export type AvatarEntityType = (typeof AVATAR_ENTITY_TYPES)[number]
@@ -34,7 +34,7 @@ export function isAvatarEntityType(value: string): value is AvatarEntityType {
 function driveClient(entityType?: AvatarEntityType) {
   if (!env.googleSheets.clientEmail) throw new Error("Service de fichiers non connecté dans la démonstration FEBADCO.")
 
-  const auth = new google.auth.OAuth2(
+  const auth = new googleAuth.OAuth2(
     requiredEnv("GOOGLE_CLIENT_ID"),
     requiredEnv("GOOGLE_CLIENT_SECRET"),
   )
@@ -43,7 +43,7 @@ function driveClient(entityType?: AvatarEntityType) {
   const folderId = entityType
     ? (process.env[folderVariables[entityType]] ?? "").trim() || rootFolderId
     : rootFolderId
-  return { drive: google.drive({ version: "v3", auth }), folderId }
+  return { drive: createDrive({ version: "v3", auth }), folderId }
 }
 
 export async function uploadActorAvatar(entityType: AvatarEntityType, entityId: string, file: File) {

@@ -1,0 +1,49 @@
+{
+  "label": "before",
+  "synthetic": true,
+  "rows": 2000,
+  "samples": [
+    {
+      "cpuMs": 79,
+      "elapsedMs": 25.92410000000001,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    },
+    {
+      "cpuMs": 31,
+      "elapsedMs": 28.740400000000022,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    },
+    {
+      "cpuMs": 32,
+      "elapsedMs": 30.940300000000036,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    },
+    {
+      "cpuMs": 31,
+      "elapsedMs": 20.6644,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    },
+    {
+      "cpuMs": 78,
+      "elapsedMs": 32.9076,
+      "batches": 12,
+      "cells": 44186,
+      "duplicateRanges": 19,
+      "serializedBytes": 5073818
+    }
+  ],
+  "medianCpuMs": 32,
+  "scope": "Page athletes editable: source projections, mappings, revisions and serializable props. No Google call, auth excluded, not total machine CPU."
+}

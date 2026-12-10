@@ -1,0 +1,14 @@
+{
+  "source": "Observed exec command completion; phase durations printed by Next.js, not a separate full-build profiler",
+  "command": "node node_modules/next/dist/bin/next build --webpack",
+  "environment": { "NODE_OPTIONS": "--max-old-space-size=1536", "RAYON_NUM_THREADS": "2" },
+  "nextVersion": "16.2.9",
+  "workers": 2,
+  "exitCode": 0,
+  "compiledSeconds": 52,
+  "typecheckSeconds": 39.8,
+  "generatedPages": 25,
+  "pageGenerationSeconds": 4.3,
+  "finalOptimizationAndTracesCompleted": true,
+  "limitations": "Build after import correction. No complete matching before-build CPU/RAM profile; no percentage of global build CPU reduction inferred. Existing development server was not stopped."
+}

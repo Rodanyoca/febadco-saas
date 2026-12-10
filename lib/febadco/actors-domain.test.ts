@@ -1,7 +1,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 // @ts-expect-error Explicit extension required by the Node test runner.
-import {actorKinds,loadActors,loadActorContact,planProjection,type ActorKind} from "./actors-domain.ts"
+import {actorKinds,loadActors,loadActorContact,planProjection,resolveActorLeagues,type ActorKind} from "./actors-domain.ts"
 import type {Matrix} from "./read-client.ts"
 function fixture(kind:ActorKind){
   const config=actorKinds[kind],calls:Array<{book:string;ranges:string[]}>=[]
@@ -24,12 +24,34 @@ function fixture(kind:ActorKind){
 }
 test("six catégories : vrais en-têtes, zéros, affiliation directe et libellés",async()=>{
   for(const kind of Object.keys(actorKinds) as ActorKind[]){
-    const f=fixture(kind),r=await loadActors(kind,f.read)
+    const f=fixture(kind)
+    f.data[f.config.sheet][0].push("id_ligue");f.data[f.config.sheet][1].push("01")
+    const r=await loadActors(kind,f.read)
     assert.equal(r.actors[0].id,"000001");assert.equal(r.actors[0].bwf,"000012");assert.equal(r.actors[0].affiliation,"2026-01-01")
     assert.equal(r.actors[0].sex,"FEMININ");assert.equal(r.actors[0].qualification,f.config.field?"LIBELLE TEST":"")
+    assert.equal(r.actors[0].leagueId,"01")
     assert.equal(f.calls.length,4);assert.ok(!JSON.stringify(r).includes("SECRET-NE-PAS-LIRE"))
     assert.ok(f.calls.filter(c=>c.book==="acteurs").flatMap(c=>c.ranges).every(range=>!range.includes("!A2:A")))
   }
+})
+
+test("ligue administrative : identifiant exact, aucun rattachement déduit ni changement d'affiliation",async()=>{
+  const base=(await loadActors("athletes",fixture("athletes").read)).actors[0]
+  let calls=0
+  const actors=[{...base,leagueId:"01"},{...base,id:"B",leagueId:"1"},{...base,id:"C",leagueId:""}]
+  const read=async(ranges:string[])=>{calls++;return Object.fromEntries(ranges.map(range=>[range,range.endsWith("1:1")?[["nom_ligue","pseudo_ligue","id_ligue"]]:range.includes("!C2:C")?[["01"]]:range.includes("!B2:B")?[["LTEST"]]:[["Ligue test"]]]))}
+  const result=await resolveActorLeagues(actors,read)
+  assert.equal(calls,2);assert.equal(result[0].leagueName,"Ligue test");assert.equal(result[0].leagueResolved,true);assert.equal(result[0].leagueShortName,"LTEST")
+  assert.equal(result[0].id,base.id);assert.equal(result[0].affiliation,base.affiliation)
+  assert.equal(result[1].leagueResolved,false);assert.match(result[1].leagueName!,/introuvable/)
+  assert.equal(result[2].leagueId,"");assert.equal(result[2].leagueName,"Non renseignée")
+  const unavailable=await resolveActorLeagues(actors,async()=>{throw new Error("PRIVATE SOURCE ERROR")})
+  assert.match(unavailable[0].leagueName!,/indisponible/);assert.ok(!JSON.stringify(unavailable).includes("PRIVATE"))
+  const duplicated=await resolveActorLeagues([actors[0]],async ranges=>Object.fromEntries(ranges.map(range=>[range,range.endsWith("1:1")?[["id_ligue","nom_ligue"]]:range.includes("!A2:A")?[["01"],["01"]]:[["Ligue A"],["Ligue B"]]])))
+  assert.equal(duplicated[0].leagueResolved,false)
+  let emptyReads=0
+  await resolveActorLeagues([actors[2]],async()=>{emptyReads++;throw new Error("Must not read empty relationships")})
+  assert.equal(emptyReads,0)
 })
 test("vide réel, doublons et id absent sans fausses fiches",async()=>{
   const f=fixture("athletes"),matrix=f.data.ATHLETES

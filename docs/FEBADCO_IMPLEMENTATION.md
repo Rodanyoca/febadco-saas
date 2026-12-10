@@ -1,5 +1,17 @@
 # FEBADCO — cahier des charges et suivi
 
+## Disponibilité des modules — 9 décembre 2026
+
+Sur demande explicite, Compétitions, Activités et Documents sont affichés en « Bientôt disponible » : navigation grisée/non cliquable au modèle FEBACO et pages directes de préparation, y compris les fiches existantes Compétitions/Activités. Services, API et données conservés. Voir FEBADCO_TERRITOIRE.md pour les contrôles locaux. Les états de réalisation historiques ci-dessous ne signifient pas que ces interfaces sont actuellement activées.
+
+## Interfaces des acteurs — 9 décembre 2026
+
+Les six catégories raccordées partagent désormais des listes, fiches complètes et panneaux d'aperçu harmonisés avec les modèles FEBACO et FEVOCO : filtres/tri/pagination, résumé d'identité, grille compacte, coordonnées à la demande et affiliation directe. Création et modification restent des aperçus explicitement en lecture seule, sans enregistrement ni allocation. Licence fédérale gratuite à vie, identifiants et date d'affiliation restent inchangés. Résultats des tests, contrôles navigateur et lectures locales, preuves et limites : section « Harmonisation des acteurs — 9 décembre 2026 » de FEBADCO_TERRITOIRE.md. Aucun nouveau parcours de transfert, licence saisonnière, équipe de club ou passeport.
+
+## Mise à jour de périmètre — 8 décembre 2026
+
+La structure Ligue → Entente → Club est désormais applicable. Voir FEBADCO_TERRITOIRE.md pour le rapport d'écart préalable, le schéma inspecté et le raccordement. Les mentions historiques d'exclusion du territoire ci-dessous décrivent le lot de novembre, pas la demande actuelle. Les exclusions transferts, licences saisonnières et équipes de clubs demeurent. Consultations territoriales raccordées au nouveau lecteur ; connexion locale attend la variable dédiée. Formulaires en aperçu lecture seule ; mutations bloquées tant que droits serveur et allocation des IDs ne sont pas validés. Les données de démonstration restent désactivées.
+
 ## Référence et périmètre
 
 Demande du 5 novembre 2026, dépôt réel `C:/Projets/SNDS-RDC/data/monosport/febadco-managment`. Branche `main` sans commit ni remote au début du lot. Tous les fichiers applicatifs sont non suivis. Les modifications antérieures d'identité/logo sont préservées. Les anciennes instructions FEACO/athlétisme et matrices historiques ne définissent plus le métier : la demande FEBADCO badminton prévaut.

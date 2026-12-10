@@ -1,5 +1,13 @@
 # FEBADCO — schémas Google inspectés le 5 novembre 2026
 
+## Extension administrative des acteurs — 9 décembre 2026
+
+L'affiliation reste directe à la FEBADCO et `date_affiliation` existe dans les six onglets d'acteurs, sans doublon ajouté. Une référence facultative `id_ligue` a été ajoutée explicitement pour noter la ligue administrative : ATHLETES AF, COACHS AD, OFFICIELS T, ARBITRES Y, MEDECINS V et AUTRES AA. Chaîne en format texte, référence exacte à LIGUES.id_ligue du classeur territorial FEBADCO. Les cellules sont laissées vides jusqu'à saisie explicite ; aucune affiliation/identité renumérotée, aucun acteur rattaché automatiquement. Détails des écritures de schéma, contrôles et limites : FEBADCO_TERRITOIRE.md.
+
+## Ajout territorial du 8 décembre 2026
+
+Le schéma réel LIGUES/ENTENTES/CLUBS du nouveau classeur dédié et les relations consommées sont dans [FEBADCO_TERRITOIRE.md](FEBADCO_TERRITOIRE.md). Les paramètres de novembre ci-dessous (STRUCTURE_TERRITORIALE_ACTIVE=FALSE notamment) sont des observations historiques : ils ne pilotent pas l'activation actuelle du territoire. Aucun paramètre de classeur n'a été modifié dans ce lot.
+
 Lecture seule par le connecteur Google Drive : 5 appels de métadonnées, puis 5 appels groupés CellData. Aucune ligne d'acteur, activité, compétition ou document n'a été lue ; seules les lignes d'en-têtes et des références administratives bornées ont été consultées. Cette inspection ne prouve pas l'accès du compte de service local.
 
 ## 00_FEBADCO_REFERENTIEL

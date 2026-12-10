@@ -1,11 +1,17 @@
-# FEACO — instructions d’harmonisation
+# FEBADCO — consignes locales
 
-Modifier uniquement ce projet. Consulter `docs/FEACO_INTERFACE_MATRIX.md` avant de porter une interface et `docs/FEACO_BUSINESS_GAPS.md` avant de concevoir une règle métier.
+Modifier uniquement ce dépôt ; préserver les changements locaux existants. FEVOCO est la référence visuelle en lecture seule pour la structure territoriale.
 
-FEVOCO local est la référence visuelle exclusive. Conserver composants, styles, dimensions, navigation, sections et modalités d’ouverture observés. Ligue → Entente → Club → Athlète; aucune équipe de club, équipes nationales distinctes. Détail ligue en sections. Reprendre les indicateurs réellement présents, sans en ajouter.
+Avant un changement territorial, lire docs/FEBADCO_TERRITOIRE.md (schéma inspecté, écarts, limites et validation). Le périmètre territorial est Ligue → Entente → Club depuis le 8 décembre 2026. Les documents FEACO_* sont historiques ; ils ne définissent pas les règles badminton actuelles.
 
-La cible est en démonstration locale : données fictives typées dans `lib/local-demo.ts`, service de lecture dans `lib/google-sheets.ts`. Les connexions futures doivent utiliser exclusivement des ressources FEACO. Conserver le refus des mutations tant que les services ne sont pas validés; un succès implique une persistance réelle. Toute règle volleyball doit être isolée du parcours athlétisme et documentée.
+Les parcours FEBADCO raccordés utilisent lib/febadco ; aucun fallback vers lib/local-demo.ts. Utiliser exclusivement les classeurs FEBADCO configurés, mapper par en-têtes et conserver les identifiants en chaînes avec leurs zéros initiaux. Configuration : docs/FEBADCO_CONFIGURATION.md et .env.example ; préserver .env.local et ne jamais afficher ses valeurs.
 
-Réutiliser `lib/compact-date.ts` pour les dates; date vide conservée, validation calendaire réelle, séparateurs automatiques. Préserver clavier, tactile, responsive et fermeture/annulation des panneaux. Vérifier typage, lint, build, interactions et comparaison visuelle; consigner les limites dans `docs/FEACO_VALIDATION.md`.
+Conserver le verrou global des mutations tant que les services, l'allocation des identifiants et les droits serveur ne sont pas validés. Un succès implique une persistance réelle. Les formulaires territoriaux sont des aperçus explicites en lecture seule. Tout changement de parent doit préserver les identifiants stables ; aucun renommage en cascade implicite.
 
-Aucun secret, donnée personnelle FEVOCO, configuration production, push, merge ou déploiement. Préserver les changements locaux existants.
+Les acteurs gardent leur date d'affiliation directe et leur numéro fédéral de licence gratuit à vie. Le territoire n'autorise ni transfert, ni licence saisonnière, ni équipe de club, ni rattachement automatique des acteurs, ni délégation multisports.
+
+Réutiliser lib/compact-date.ts pour les dates : vide conservé, validation calendaire et séparateurs automatiques. Préserver clavier, tactile, mobile et fermeture/annulation des panneaux.
+
+Exécuter les tests ciblés, TypeScript, lint, build et vérifications d'interaction séquentiellement ; consigner résultats et limites dans docs/FEBADCO_TERRITOIRE.md. Machine 8 Go : limiter les processus et conserver au plus un serveur utile sans arrêter ceux des autres sessions.
+
+Aucun secret, donnée personnelle FEVOCO, changement manuel de classeur, suppression de structure, commit, push, merge ou déploiement sans demande explicite.

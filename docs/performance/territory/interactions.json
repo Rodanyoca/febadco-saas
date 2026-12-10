@@ -1,0 +1,40 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "threeLists": true,
+    "search": true,
+    "filters": true,
+    "pagination": true,
+    "pageSize": true,
+    "detail": true,
+    "returnPreservesPage": true,
+    "formsReadonly": true,
+    "parentSelection": true,
+    "keyboardEscape": true,
+    "overflow": false,
+    "apiCalls": 0,
+    "errors": []
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "threeLists": true,
+    "search": true,
+    "filters": true,
+    "pagination": true,
+    "pageSize": true,
+    "detail": true,
+    "returnPreservesPage": true,
+    "formsReadonly": true,
+    "parentSelection": true,
+    "keyboardEscape": true,
+    "overflow": false,
+    "apiCalls": 0,
+    "errors": []
+  }
+]

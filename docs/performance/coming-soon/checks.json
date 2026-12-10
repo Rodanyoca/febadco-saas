@@ -1,0 +1,74 @@
+[
+  {
+    "path": "/",
+    "width": 1440,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/competitions",
+    "width": 1440,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/competitions/TEST",
+    "width": 1440,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/activites",
+    "width": 1440,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/activites/TEST",
+    "width": 1440,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/documents",
+    "width": 1440,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/",
+    "width": 390,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/competitions",
+    "width": 390,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/competitions/TEST",
+    "width": 390,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/activites",
+    "width": 390,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/activites/TEST",
+    "width": 390,
+    "comingSoon": true,
+    "disabledMenu": true
+  },
+  {
+    "path": "/documents",
+    "width": 390,
+    "comingSoon": true,
+    "disabledMenu": true
+  }
+]

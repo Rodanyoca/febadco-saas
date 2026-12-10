@@ -18,17 +18,24 @@ export type NavigationIcon =
   | "activity"
   | "document"
   | "settings"
+  | "website"
 
 export type NavigationItem = {
   name: string
   href?: string
   exact?: boolean
   icon?: NavigationIcon
+  comingSoon?: boolean
   children?: readonly NavigationItem[]
 }
 
 export const dashboardNavigation: readonly NavigationItem[] = [
   { name: "Tableau de bord", href: "/", icon: "dashboard" },
+  { name: "Structure territoriale", icon: "territory", children: [
+    { name: "Ligues", href: "/ligues", icon: "league" },
+    { name: "Ententes", href: "/ententes", icon: "entente", comingSoon: true },
+    { name: "Clubs", href: "/clubs", icon: "club", comingSoon: true },
+  ] },
   { name: "Acteurs", children: [
     { name: "Athlètes", href: "/athletes", icon: "athlete" },
     { name: "Entraîneurs", href: "/coachs", icon: "coach" },
@@ -38,11 +45,14 @@ export const dashboardNavigation: readonly NavigationItem[] = [
     { name: "Autres acteurs", href: "/autres-acteurs", icon: "other-actor" },
   ] },
   { name: "Compétitions", children: [
-    { name: "Compétitions", href: "/competitions", icon: "competition" },
+    { name: "Compétitions", href: "/competitions", icon: "competition", comingSoon: true },
   ] },
   { name: "Administration", children: [
-    { name: "Activités", href: "/activites", icon: "activity" },
-    { name: "Documents", href: "/documents", icon: "document" },
+    { name: "Activités", href: "/activites", icon: "activity", comingSoon: true },
+    { name: "Documents", href: "/documents", icon: "document", comingSoon: true },
+  ] },
+  { name: "Site web", children: [
+    { name: "Site web", icon: "website", comingSoon: true },
   ] },
 ] as const
 

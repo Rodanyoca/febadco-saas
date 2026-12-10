@@ -1,0 +1,9 @@
+﻿{
+    "scope":  "Main process listening on 3006 only; no synthetic HTTP load, children excluded, not a before/after comparison; concurrent sessions and HMR may contribute",
+    "processId":  23404,
+    "workingSetMB":  159.2,
+    "cpuMs":  0,
+    "privateMB":  1802,
+    "date":  "2026-12-10T11:30:37.6682220Z",
+    "seconds":  3.1441556
+}

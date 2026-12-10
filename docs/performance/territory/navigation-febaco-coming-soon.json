@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/",
+    "width": 1440,
+    "unavailableEntries": true,
+    "mouseAndKeyboardDoNotNavigate": true
+  },
+  {
+    "path": "/ententes",
+    "width": 1440,
+    "unavailableEntries": true,
+    "mouseAndKeyboardDoNotNavigate": true
+  },
+  {
+    "path": "/clubs",
+    "width": 1440,
+    "unavailableEntries": true,
+    "mouseAndKeyboardDoNotNavigate": true
+  },
+  {
+    "path": "/",
+    "width": 390,
+    "unavailableEntries": true,
+    "mouseAndKeyboardDoNotNavigate": true
+  },
+  {
+    "path": "/ententes",
+    "width": 390,
+    "unavailableEntries": true,
+    "mouseAndKeyboardDoNotNavigate": true
+  },
+  {
+    "path": "/clubs",
+    "width": 390,
+    "unavailableEntries": true,
+    "mouseAndKeyboardDoNotNavigate": true
+  }
+]

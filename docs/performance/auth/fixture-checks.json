@@ -1,0 +1,47 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "desktop": true,
+    "harmonizedHero": true,
+    "overflow": false,
+    "validation": true,
+    "errors": 0
+  },
+  {
+    "width": 1024,
+    "height": 600,
+    "desktop": true,
+    "harmonizedHero": true,
+    "overflow": false,
+    "validation": true,
+    "errors": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "desktop": false,
+    "harmonizedHero": true,
+    "overflow": false,
+    "validation": true,
+    "errors": 0
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "desktop": false,
+    "harmonizedHero": true,
+    "overflow": false,
+    "validation": true,
+    "errors": 0
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "desktop": false,
+    "harmonizedHero": true,
+    "overflow": false,
+    "validation": true,
+    "errors": 0
+  }
+]

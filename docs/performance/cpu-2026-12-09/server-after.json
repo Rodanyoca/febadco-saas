@@ -1,0 +1,64 @@
+﻿{
+    "processIds":  [
+                       47548,
+                       34500
+                   ],
+    "requests":  [
+                     {
+                         "status":  200,
+                         "milliseconds":  3351,
+                         "bytes":  69590,
+                         "route":  "/"
+                     },
+                     {
+                         "status":  200,
+                         "milliseconds":  1572,
+                         "bytes":  154013,
+                         "route":  "/athletes"
+                     },
+                     {
+                         "status":  200,
+                         "milliseconds":  3636,
+                         "bytes":  149878,
+                         "route":  "/ligues"
+                     },
+                     {
+                         "status":  200,
+                         "milliseconds":  1514,
+                         "bytes":  55514,
+                         "route":  "/medecins"
+                     },
+                     {
+                         "status":  200,
+                         "milliseconds":  2107,
+                         "bytes":  69576,
+                         "route":  "/"
+                     },
+                     {
+                         "status":  200,
+                         "milliseconds":  1627,
+                         "bytes":  154013,
+                         "route":  "/athletes"
+                     },
+                     {
+                         "status":  200,
+                         "milliseconds":  3561,
+                         "bytes":  149878,
+                         "route":  "/ligues"
+                     },
+                     {
+                         "status":  200,
+                         "milliseconds":  1426,
+                         "bytes":  55514,
+                         "route":  "/medecins"
+                     }
+                 ],
+    "label":  "after",
+    "elapsedMs":  19988,
+    "privateMB":  1297.5,
+    "date":  "2026-12-09T13:42:59.7987755Z",
+    "requestCpuMs":  2750,
+    "idleCpuMs":  218.75,
+    "limitations":  "Development server; includes Next compilation/watchers and concurrent users. HTTP wall time includes Google/network. No production CPU claim or personal data recorded.",
+    "idleSeconds":  5
+}

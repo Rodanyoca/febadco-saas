@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "athletes",
+    "width": 1440,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "coachs",
+    "width": 1440,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "arbitres",
+    "width": 1440,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "officiels",
+    "width": 1440,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "medecins",
+    "width": 1440,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "autres-acteurs",
+    "width": 1440,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "athletes",
+    "width": 390,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "coachs",
+    "width": 390,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "arbitres",
+    "width": 390,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "officiels",
+    "width": 390,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "medecins",
+    "width": 390,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  },
+  {
+    "kind": "autres-acteurs",
+    "width": 390,
+    "finalCompactLayout": true,
+    "datesWithSlashes": true,
+    "overflow": false
+  }
+]
